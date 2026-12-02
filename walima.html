@@ -893,7 +893,7 @@
   </main>
 
   <!-- Hidden Audio Player for Custom MP3 Uploads -->
-  <audio id="customMp3Audio" loop></audio>
+  <audio id="customMp3Audio" src="./walimasong1.mp3" loop preload="auto"></audio>
 
   <script>
     /*************************************************************************
@@ -1114,22 +1114,25 @@
     }
 
     async function playBackgroundMusic() {
-      audioPlaying = true;
-      if (audioMode === 'custom' && customMp3Audio.src) {
-        haltSynthMelody();
-        try {
-          await customMp3Audio.play();
-        } catch (err) {
-          audioMode = 'synth';
-          beginSynthMelody();
-        }
-      } else {
-        audioMode = 'synth';
-        customMp3Audio.pause();
-        beginSynthMelody();
-      }
-      syncSpeakerIcon();
-    }
+  const customMp3Audio = document.getElementById('customMp3Audio');
+  if (typeof haltSynthMelody === 'function') {
+    haltSynthMelody();
+  }
+  if (customMp3Audio) {
+    customMp3Audio.volume = 0.85;
+    await customMp3Audio.play();
+  }
+}
+
+function pauseBackgroundMusic() {
+  const customMp3Audio = document.getElementById('customMp3Audio');
+  if (typeof haltSynthMelody === 'function') {
+    haltSynthMelody();
+  }
+  if (customMp3Audio) {
+    customMp3Audio.pause();
+  }
+}
 
     function pauseBackgroundMusic() {
       audioPlaying = false;
@@ -1199,7 +1202,7 @@
       ctx.bezierCurveTo(147, 32, 164, 18, 188, 18);
       ctx.bezierCurveTo(221, 18, 251, 44, 251, 82);
       ctx.bezierCurveTo(251, 160, 137, 234, 137, 234);
-      ctx.closePath();
+      ctx.closePath(); 
       ctx.clip();
 
       // Metallic Rose-Pink Gradient (#B96B7B to #E2A5B0)
