@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dawat-e-Walima | Mohd Shahid & Kaynat — December 18, 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes, Cormorant Garamond, Montserrat, Amiri & Noto Nastaliq Urdu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dustyRose: '#CFA0A7',
+            dustyRoseDark: '#B8848C',
+            parchment: '#F7F2F3',
+            parchmentCard: '#FCF9FA',
+            vinePink: '#E2C5CA',
+            burgundy: '#7B2435',
+            burgundyHeading: '#7A2838',
+            burgundyDeep: '#581724',
+            goldLight: '#F3DC8B',
+            goldBase: '#D4AF37',
+            goldDark: '#AA7E22',
+            midnightTop: '#0F172A',
+            midnightBottom: '#1E1B2E',
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serifLuxury: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sansClean: ['"Montserrat"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+            urdu: ['"Noto Nastaliq Urdu"', '"Amiri"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #F7F2F3;
+      color: #4A1923;
+      overflow-x: hidden;
+    }
+
+    /* 3D Perspective Container for Tactile Envelope Reveal */
+    .envelope-stage {
+      perspective: 1600px;
+    }
+
+    /* Raised Botanical / Floral Embossed Dusty Rose Texture */
+    .embossed-dusty-rose {
+      background-color: #CFA0A7;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.25) 0%, transparent 18%),
+        radial-gradient(circle at 80% 80%, rgba(128, 72, 81, 0.22) 0%, transparent 20%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.16) 0%, transparent 14%),
+        radial-gradient(circle at 20% 80%, rgba(128, 72, 81, 0.18) 0%, transparent 16%);
+      background-size: 68px 68px;
+    }
+
+    /* 3D Metallic Gold Wax Seal with Breathing Pulse */
+    @keyframes sealBreathe {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow:
+          0 12px 28px rgba(72, 24, 32, 0.45),
+          inset 0 2px 6px rgba(255, 250, 224, 0.9),
+          inset 0 -4px 8px rgba(122, 86, 12, 0.8);
+      }
+      50% {
+        transform: scale(1.045);
+        box-shadow:
+          0 16px 36px rgba(212, 175, 55, 0.55),
+          inset 0 2px 8px rgba(255, 252, 235, 0.95),
+          inset 0 -4px 8px rgba(122, 86, 12, 0.8);
+      }
+    }
+
+    .wax-seal-btn {
+      background: radial-gradient(circle at 32% 28%, #FFF2BC 0%, #E1BF54 34%, #C29628 70%, #9E7216 100%);
+      animation: sealBreathe 3s ease-in-out infinite;
+      border-radius: 48% 52% 50% 50% / 51% 48% 52% 49%;
+      transition: transform 0.3s ease;
+    }
+    .wax-seal-btn:active {
+      transform: scale(0.95);
+    }
+
+    .wax-seal-ring {
+      border: 1.5px solid rgba(115, 78, 10, 0.55);
+      box-shadow:
+        inset 0 1px 3px rgba(255, 250, 220, 0.7),
+        0 1px 1px rgba(255, 250, 220, 0.55);
+      border-radius: 50% 48% 52% 48% / 49% 51% 49% 51%;
+    }
+
+    /* 3D Top Flap Lift & Bottom Pocket Slide */
+    .top-flap-3d {
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 1.25s cubic-bezier(0.72, 0, 0.22, 1), opacity 1.15s ease;
+    }
+    .bottom-pocket-3d {
+      transition: transform 1.25s cubic-bezier(0.72, 0, 0.22, 1), opacity 1.15s ease;
+    }
+    .envelope-opening .top-flap-3d {
+      transform: rotateX(180deg) translateY(-10%);
+      opacity: 0;
+    }
+    .envelope-opening .bottom-pocket-3d {
+      transform: translateY(105%);
+      opacity: 0;
+    }
+    .envelope-opening .seal-container {
+      transform: translate(-50%, -115%) scale(1.25);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Radiant Golden-White Seam Flare Burst */
+    @keyframes goldenSeamBurst {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.15);
+      }
+      35% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.25);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.2);
+      }
+    }
+    .flare-burst-active {
+      animation: goldenSeamBurst 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Candle & Chandelier Flicker */
+    @keyframes warmFlicker {
+      0%, 100% { opacity: 0.84; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.07); }
+    }
+    .candle-glow {
+      animation: warmFlicker 3.4s ease-in-out infinite;
+    }
+
+    /* Bouncing Scroll Cue */
+    @keyframes scrollCueBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.8; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+    .scroll-cue {
+      animation: scrollCueBounce 2s ease-in-out infinite;
+    }
+
+    /* Floating Micro-Petals & Sparkles Weaving Down Page */
+    @keyframes petalDrift {
+      0% {
+        transform: translateY(-20px) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(105vh) translateX(28px) rotate(320deg);
+        opacity: 0;
+      }
+    }
+    .floating-petal {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 25;
+      animation: petalDrift linear infinite;
+    }
+
+    /* Scratch Canvas */
+    #scratchCanvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Smooth Section Reveal */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s ease-out, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Urdu Nastaliq Line-Height Comfort */
+    .urdu-mode .urdu-copy {
+      font-family: "Noto Nastaliq Urdu", "Amiri", serif;
+      line-height: 2.15;
+    }
+  </style>
+</head>
+<body class="font-serifLuxury antialiased selection:bg-burgundy selection:text-white">
+
+  <!-- Subtle Floating Notification Toast (No alert() used) -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+    <div class="bg-burgundy text-parchment border border-goldBase/60 px-4 py-2 rounded-full shadow-xl text-xs font-sansClean flex items-center gap-2 whitespace-nowrap">
+      <i class="fa-solid fa-sparkles text-goldLight"></i>
+      <span id="toastText">Welcome</span>
+    </div>
+  </div>
+
+  <!-- Ambient Floating Micro-Petals Container -->
+  <div id="petalsContainer" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       PERSISTENT GLOBAL FLOATING CONTROLS
+       - Top-Right: Frosted-glass speaker toggle + music settings drawer
+       - Bottom-Left: Pill-shaped frosted-glass language toggle (Urdu / English)
+       ===================================================================== -->
+  <div class="fixed top-4 right-4 z-[70] flex flex-col items-end gap-2">
+    <div class="flex items-center gap-1.5">
+      <button id="musicDrawerToggle" aria-label="Song Settings" title="Custom Song & Link" class="w-9 h-9 rounded-xl bg-white/80 backdrop-blur-md border border-burgundy/25 text-burgundy shadow-md flex items-center justify-center hover:bg-white transition cursor-pointer">
+        <i class="fa-solid fa-music text-xs"></i>
+      </button>
+      <button id="speakerBtn" aria-label="Toggle Background Music" class="w-9 h-9 rounded-xl bg-white/85 backdrop-blur-md border border-burgundy/25 text-burgundy shadow-md flex items-center justify-center hover:bg-white transition cursor-pointer">
+        <i id="speakerBtnIcon" class="fa-solid fa-volume-xmark text-sm"></i>
+      </button>
+    </div>
+
+    <!-- Collapsible Song Drawer -->
+    <div id="musicDrawer" class="hidden w-[280px] bg-parchmentCard/95 backdrop-blur-md border border-burgundy/25 rounded-2xl p-3.5 shadow-2xl font-sansClean text-xs text-burgundyDeep">
+      <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-burgundy/15">
+        <span class="font-semibold text-burgundy flex items-center gap-1.5">
+          <i class="fa-solid fa-compact-disc fa-spin text-goldBase"></i>
+          <span>Walima Wedding Music</span>
+        </span>
+        <button id="closeMusicDrawer" class="text-burgundy/60 hover:text-burgundy px-1 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p id="activeTrackLabel" class="text-[11px] text-burgundy/80 truncate mb-2.5">
+        Playing: Romantic Walima Melody
+      </p>
+
+      <!-- Shared Song Link -->
+      <a href="https://share.google/Yr3IcdrXRzjwpZwTX" target="_blank" rel="noopener noreferrer" class="w-full mb-2 py-2 px-3 rounded-xl bg-burgundy text-white font-medium flex items-center justify-center gap-1.5 hover:bg-burgundyDeep transition shadow-sm">
+        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+        <span>Open Shared Song Link</span>
+      </a>
+
+      <!-- Local MP3 Uploader -->
+      <label for="mp3FileInput" class="w-full py-2 px-3 rounded-xl border border-dashed border-burgundy/40 bg-parchment hover:bg-dustyRose/20 text-burgundy font-medium flex items-center justify-center gap-1.5 cursor-pointer transition">
+        <i class="fa-solid fa-upload text-[11px]"></i>
+        <span>Upload Custom MP3 Song</span>
+        <input type="file" id="mp3FileInput" accept="audio/*" class="hidden" />
+      </label>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Pill-Shaped Frosted-Glass Language Toggle -->
+  <button id="langToggleBtn" class="fixed bottom-4 left-4 z-[70] bg-white/85 backdrop-blur-md border border-burgundy/25 text-burgundy px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 text-xs font-sansClean font-medium hover:bg-white transition cursor-pointer">
+    <i class="fa-solid fa-globe text-burgundy/80 text-[11px]"></i>
+    <span id="langToggleText">اردو</span>
+  </button>
+
+  <!-- =====================================================================
+       SCREEN 1: 3D EMBOSSED ENVELOPE & GOLDEN WAX SEAL INTRO (100dvh)
+       ===================================================================== -->
+  <section id="envelopeScreen" class="envelope-stage fixed inset-0 h-[100dvh] w-full z-50 overflow-hidden select-none">
+
+    <!-- Radiant Warm Golden-White Light Flare Burst on Open -->
+    <div id="goldenLightFlare" class="pointer-events-none fixed left-1/2 top-1/2 w-[140vmax] h-[140vmax] rounded-full opacity-0 z-30" style="background: radial-gradient(circle, rgba(255,253,235,0.98) 0%, rgba(243,220,139,0.72) 28%, rgba(212,175,55,0.22) 55%, transparent 72%);"></div>
+
+    <!-- TOP TRIANGULAR ENVELOPE FLAP (3D RotateX Lift) -->
+    <div class="top-flap-3d absolute inset-x-0 top-0 h-[56%] z-20 pointer-events-none">
+      <svg class="w-full h-full drop-shadow-[0_12px_24px_rgba(88,23,36,0.34)]" viewBox="0 0 400 460" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="dustyTopFlapGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#DBB0B6" />
+            <stop offset="50%" stop-color="#CFA0A7" />
+            <stop offset="100%" stop-color="#BC8991" />
+          </linearGradient>
+          <pattern id="botanicalEmbossTop" width="76" height="76" patternUnits="userSpaceOnUse">
+            <path d="M38 10 C45 23, 53 23, 38 36 C23 23, 31 23, 38 10 Z" fill="rgba(255,255,255,0.14)" />
+            <path d="M38 66 C45 53, 53 53, 38 40 C23 53, 31 53, 38 66 Z" fill="rgba(122,56,66,0.13)" />
+            <path d="M10 38 C23 31, 23 23, 36 38 C23 53, 23 45, 10 38 Z" fill="rgba(255,255,255,0.12)" />
+            <path d="M66 38 C53 31, 53 23, 40 38 C53 53, 53 45, 66 38 Z" fill="rgba(122,56,66,0.12)" />
+            <circle cx="38" cy="38" r="3" fill="rgba(255,255,255,0.2)" />
+            <circle cx="0" cy="0" r="4" fill="rgba(122,56,66,0.1)" />
+            <circle cx="76" cy="76" r="4" fill="rgba(255,255,255,0.12)" />
+          </pattern>
+        </defs>
+        <polygon points="0,0 400,0 400,262 200,446 0,262" fill="url(#dustyTopFlapGrad)" />
+        <polygon points="0,0 400,0 400,262 200,446 0,262" fill="url(#botanicalEmbossTop)" />
+        <!-- Gold-Trimmed Flap Borders -->
+        <polyline points="12,254 200,428 388,254" fill="none" stroke="rgba(170, 126, 34, 0.58)" stroke-width="1.5" />
+        <polyline points="0,262 200,446 400,262" fill="none" stroke="rgba(255, 245, 220, 0.52)" stroke-width="1.5" />
+      </svg>
+    </div>
+
+    <!-- BOTTOM POCKET FLAP -->
+    <div class="bottom-pocket-3d absolute inset-x-0 bottom-0 h-[62%] z-10 embossed-dusty-rose flex flex-col items-center justify-end pb-14 px-6">
+      <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-90" viewBox="0 0 400 500" preserveAspectRatio="none">
+        <defs>
+          <pattern id="botanicalEmbossBottom" width="76" height="76" patternUnits="userSpaceOnUse">
+            <path d="M38 10 C45 23, 53 23, 38 36 C23 23, 31 23, 38 10 Z" fill="rgba(255,255,255,0.13)" />
+            <path d="M38 66 C45 53, 53 53, 38 40 C23 53, 31 53, 38 66 Z" fill="rgba(122,56,66,0.14)" />
+            <path d="M10 38 C23 31, 23 23, 36 38 C23 53, 23 45, 10 38 Z" fill="rgba(255,255,255,0.11)" />
+            <path d="M66 38 C53 31, 53 23, 40 38 C53 53, 53 45, 66 38 Z" fill="rgba(122,56,66,0.11)" />
+            <circle cx="38" cy="38" r="3" fill="rgba(255,255,255,0.18)" />
+          </pattern>
+        </defs>
+        <rect width="400" height="500" fill="url(#botanicalEmbossBottom)" />
+        <!-- Realistic Paper Crease Shadows & Gold Seam Lines -->
+        <line x1="0" y1="28" x2="200" y2="195" stroke="rgba(110, 56, 65, 0.36)" stroke-width="1.6" />
+        <line x1="400" y1="28" x2="200" y2="195" stroke="rgba(110, 56, 65, 0.36)" stroke-width="1.6" />
+        <line x1="0" y1="30" x2="200" y2="197" stroke="rgba(212, 175, 55, 0.38)" stroke-width="1" />
+        <line x1="400" y1="30" x2="200" y2="197" stroke="rgba(212, 175, 55, 0.38)" stroke-width="1" />
+      </svg>
+
+      <!-- Bottom Embossed Stamp: Floral Filigree Arch + "YOU ARE INVITED" + Tiny Heart -->
+      <div class="relative z-10 text-center max-w-xs mx-auto">
+        <svg class="w-52 h-14 mx-auto text-[#8A6118]/80 mb-1" viewBox="0 0 220 58" fill="none">
+          <path d="M18 52 C64 52, 82 14, 110 8 C138 14, 156 52, 202 52" stroke="currentColor" stroke-width="1.4" />
+          <path d="M40 52 C74 52, 88 25, 110 20 C132 25, 146 52, 180 52" stroke="currentColor" stroke-width="0.95" stroke-dasharray="2.5 2.5" />
+          <circle cx="110" cy="8" r="2.8" fill="currentColor" />
+          <path d="M90 35 C97 28, 104 30, 110 37 C116 30, 123 28, 130 35" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="72" cy="42" r="1.6" fill="currentColor" />
+          <circle cx="148" cy="42" r="1.6" fill="currentColor" />
+        </svg>
+
+        <p data-i18n="youAreInvited" class="font-serifLuxury text-sm tracking-[0.28em] uppercase text-[#6B4514] font-semibold">
+          YOU ARE INVITED
+        </p>
+
+        <div class="flex items-center justify-center gap-2.5 mt-2 text-[#8A6118]/75">
+          <span class="h-[1px] w-11 bg-[#8A6118]/45"></span>
+          <i class="fa-solid fa-heart text-[9px]"></i>
+          <span class="h-[1px] w-11 bg-[#8A6118]/45"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER 3D METALLIC GOLD WAX SEAL ("Tap to open") -->
+    <div class="seal-container absolute left-1/2 top-[53%] -translate-x-1/2 -translate-y-1/2 z-30 transition-all duration-700">
+      <button id="waxSealTrigger" aria-label="Tap to open invitation" class="wax-seal-btn w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center p-2.5 cursor-pointer">
+        <div class="wax-seal-ring w-full h-full flex flex-col items-center justify-center text-center px-1">
+          <span data-i18n="tapToOpen" class="font-script text-[26px] sm:text-[30px] leading-[0.95] text-[#5B3D06] drop-shadow-[0_1px_0_rgba(255,248,215,0.85)]">
+            Tap to<br/>open
+          </span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN SCROLL EXPERIENCE (PARCHMENT #F7F2F3 WITH DELICATE CURVED VINES)
+       ===================================================================== -->
+  <main class="max-w-md mx-auto bg-parchment shadow-[0_0_55px_rgba(88,23,36,0.12)] min-h-screen relative overflow-hidden">
+
+    <!-- Delicate Animated Curved SVG Vine Lines Weaving Vertically Down the Page -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full z-0 opacity-70" viewBox="0 0 430 3200" preserveAspectRatio="none">
+      <path d="M-10 920 C120 1080, 310 1160, 440 1320 C300 1480, 110 1560, -10 1740 C130 1920, 320 2020, 440 2200 C290 2380, 120 2500, -10 2720 C140 2900, 300 3020, 440 3180" fill="none" stroke="#E2C5CA" stroke-width="1.35" stroke-dasharray="5 4" />
+      <path d="M440 960 C310 1120, 120 1210, -10 1380 C140 1540, 320 1640, 440 1820 C290 1980, 110 2100, -10 2280 C140 2450, 310 2560, 440 2760" fill="none" stroke="#E2C5CA" stroke-width="0.9" />
+    </svg>
+
+    <!-- ===================================================================
+         SCREEN 2: ROYAL DARK CHANDELIER ARCHWAY HERO (100dvh)
+         =================================================================== -->
+    <section class="relative min-h-[100dvh] flex flex-col justify-between items-center text-center px-6 pt-10 pb-7 overflow-hidden bg-gradient-to-b from-midnightTop via-[#161B33] to-midnightBottom text-white z-10">
+
+      <!-- Candlelit Archway, Sheer Silk Curtains, Crystal Chandeliers & Reflective Marble Floor SVG -->
+      <svg class="absolute inset-0 w-full h-full object-cover pointer-events-none" viewBox="0 0 430 840" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="archWarmAmber" cx="50%" cy="48%" r="55%">
+            <stop offset="0%" stop-color="#F6C873" stop-opacity="0.34" />
+            <stop offset="52%" stop-color="#7B2435" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="silkCurtainL" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#090E1A" />
+            <stop offset="65%" stop-color="#2A162B" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#4A1E35" stop-opacity="0.35" />
+          </linearGradient>
+          <linearGradient id="silkCurtainR" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0%" stop-color="#090E1A" />
+            <stop offset="65%" stop-color="#2A162B" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#4A1E35" stop-opacity="0.35" />
+          </linearGradient>
+          <radialGradient id="goldOrbGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFEBA8" stop-opacity="0.75" />
+            <stop offset="100%" stop-color="#FFEBA8" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="marbleFloorGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E1B2E" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#090C15" stop-opacity="0.96" />
+          </linearGradient>
+        </defs>
+
+        <rect width="430" height="840" fill="url(#archWarmAmber)" />
+
+        <!-- Grand Archway Silhouette -->
+        <path d="M52 840 L52 270 Q52 110 215 62 Q378 110 378 270 L378 840" fill="none" stroke="rgba(212, 175, 55, 0.32)" stroke-width="2" />
+        <path d="M68 840 L68 280 Q68 130 215 84 Q362 130 362 280 L362 840" fill="none" stroke="rgba(243, 220, 139, 0.16)" stroke-width="1" stroke-dasharray="4 4" />
+
+        <!-- Draped Sheer Royal Silk Curtains -->
+        <path d="M0 0 L118 0 Q84 265 48 530 Q30 695 0 840 Z" fill="url(#silkCurtainL)" />
+        <path d="M430 0 L312 0 Q346 265 382 530 Q400 695 430 840 Z" fill="url(#silkCurtainR)" />
+
+        <!-- Overhead Glowing Crystal Chandeliers -->
+        <g class="candle-glow">
+          <circle cx="215" cy="92" r="82" fill="url(#goldOrbGlow)" />
+          <line x1="215" y1="0" x2="215" y2="54" stroke="#E5C464" stroke-width="1.3" />
+          <path d="M176 72 Q215 46 254 72 Q238 96 215 106 Q192 96 176 72 Z" fill="none" stroke="#F6DC8A" stroke-width="1.2" />
+          <circle cx="190" cy="70" r="2.3" fill="#FFF7D6" />
+          <circle cx="215" cy="63" r="2.8" fill="#FFF7D6" />
+          <circle cx="240" cy="70" r="2.3" fill="#FFF7D6" />
+          <circle cx="202" cy="87" r="2" fill="#FFF7D6" />
+          <circle cx="228" cy="87" r="2" fill="#FFF7D6" />
+        </g>
+
+        <g opacity="0.72">
+          <circle cx="94" cy="142" r="46" fill="url(#goldOrbGlow)" />
+          <line x1="94" y1="0" x2="94" y2="118" stroke="#E5C464" stroke-width="1" />
+          <path d="M74 132 Q94 115 114 132 Q104 148 94 154 Q84 148 74 132 Z" fill="none" stroke="#F6DC8A" stroke-width="1" />
+        </g>
+
+        <g opacity="0.72">
+          <circle cx="336" cy="142" r="46" fill="url(#goldOrbGlow)" />
+          <line x1="336" y1="0" x2="336" y2="118" stroke="#E5C464" stroke-width="1" />
+          <path d="M316 132 Q336 115 356 132 Q346 148 336 154 Q326 148 316 132 Z" fill="none" stroke="#F6DC8A" stroke-width="1" />
+        </g>
+
+        <!-- Reflective Marble Corridor Floor -->
+        <polygon points="0,735 430,735 430,840 0,840" fill="url(#marbleFloorGrad)" />
+        <line x1="125" y1="735" x2="40" y2="840" stroke="rgba(212, 175, 55, 0.16)" stroke-width="1" />
+        <line x1="305" y1="735" x2="390" y2="840" stroke="rgba(212, 175, 55, 0.16)" stroke-width="1" />
+
+        <!-- Flickering Golden Candles Lining Corridor -->
+        <g class="candle-glow">
+          <circle cx="88" cy="744" r="16" fill="url(#goldOrbGlow)" />
+          <rect x="85" y="748" width="6" height="22" rx="2" fill="#F9ECD6" />
+          <circle cx="88" cy="744" r="2.6" fill="#FFD97D" />
+          <ellipse cx="88" cy="782" rx="4" ry="9" fill="rgba(255, 217, 125, 0.22)" />
+
+          <circle cx="342" cy="744" r="16" fill="url(#goldOrbGlow)" />
+          <rect x="339" y="748" width="6" height="22" rx="2" fill="#F9ECD6" />
+          <circle cx="342" cy="744" r="2.6" fill="#FFD97D" />
+          <ellipse cx="342" cy="782" rx="4" ry="9" fill="rgba(255, 217, 125, 0.22)" />
+
+          <circle cx="134" cy="756" r="12" fill="url(#goldOrbGlow)" />
+          <rect x="131.5" y="759" width="5" height="16" rx="1.5" fill="#F9ECD6" />
+          <circle cx="134" cy="756" r="2" fill="#FFD97D" />
+
+          <circle cx="296" cy="756" r="12" fill="url(#goldOrbGlow)" />
+          <rect x="293.5" y="759" width="5" height="16" rx="1.5" fill="#F9ECD6" />
+          <circle cx="296" cy="756" r="2" fill="#FFD97D" />
+        </g>
+      </svg>
+
+      <!-- Thin Gold Rectangular Inner Frame with Glowing White Heart Icon at Top Center -->
+      <div class="relative z-10 w-full flex-1 flex flex-col justify-between border border-goldBase/45 rounded-2xl px-4 pt-6 pb-5 my-1 bg-white/[0.02] backdrop-blur-[1px]">
+        <!-- Top Border White Heart Ornament -->
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#12192E] px-3 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.85)]">
+          <i class="fa-solid fa-heart text-xs"></i>
+        </div>
+
+        <!-- Bismillahir Rahmanir Rahim -->
+        <div class="pt-1">
+          <p class="font-arabic text-2xl sm:text-[26px] text-goldLight drop-shadow">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </p>
+          <p class="font-sansClean text-[10px] uppercase tracking-[0.24em] text-white/80 mt-0.5">
+            Bismillahir Rahmanir Rahim
+          </p>
+        </div>
+
+        <!-- Centered Couple & Family Typography -->
+        <div class="my-auto py-4">
+          <p data-i18n="heroIntro" class="urdu-copy font-serifLuxury italic text-lg sm:text-xl text-white/95 leading-snug max-w-xs mx-auto mb-4 drop-shadow">
+            We are honored to welcome you to the Dawat-e-Walima of
+          </p>
+
+          <!-- Groom Name -->
+          <h1 class="font-script text-[62px] sm:text-[70px] text-[#FFF9EE] leading-none drop-shadow-[0_4px_20px_rgba(243,220,139,0.4)]">
+            Mohd Shahid
+          </h1>
+
+          <div class="mt-2 space-y-0.5 font-serifLuxury text-sm sm:text-base text-white/90">
+            <p data-i18n="sonOf" class="urdu-copy italic">
+              Son of Mr. Mohd Nasir Khan &amp; Mrs. Ishrat
+            </p>
+            <p class="text-goldLight text-xs sm:text-[13px] tracking-wide pt-0.5">
+              C/o Shri Sanjay Singh ji, Hon'ble MP Rajya Sabha, NCT of Delhi
+            </p>
+          </div>
+
+          <!-- Script Ampersand -->
+          <div class="my-2.5 font-script text-4xl text-goldLight drop-shadow">
+            &amp;
+          </div>
+
+          <!-- Bride Name -->
+          <h2 class="font-script text-[62px] sm:text-[70px] text-[#FFF9EE] leading-none drop-shadow-[0_4px_20px_rgba(243,220,139,0.4)]">
+            Kaynat
+          </h2>
+        </div>
+
+        <!-- Bottom Animated "SCROLL" Cue with Bouncing Downward Arrow -->
+        <div class="scroll-cue flex flex-col items-center gap-1 text-white/90">
+          <span data-i18n="scrollLabel" class="font-sansClean text-[10px] tracking-[0.28em] uppercase">SCROLL</span>
+          <i class="fa-solid fa-arrow-down text-xs text-goldLight"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 3: BLESSING INTRO & INTERACTIVE GLITTERY HEART SCRATCH CARD
+         =================================================================== -->
+    <section class="reveal-block relative z-10 px-6 pt-12 pb-10 text-center">
+      <!-- Thin Pink Divider & Tiny Heart -->
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <span class="h-[1px] w-16 bg-vinePink"></span>
+        <i class="fa-solid fa-heart text-[10px] text-burgundy"></i>
+        <span class="h-[1px] w-16 bg-vinePink"></span>
+      </div>
+
+      <!-- Top Blessing Paragraph -->
+      <p data-i18n="blessingIntro" class="urdu-copy font-serifLuxury italic text-lg sm:text-[21px] text-burgundyHeading leading-relaxed max-w-sm mx-auto mb-10">
+        We are honored to welcome you to the Dawat-e-Walima of Mohd Shahid &amp; Kaynat. As they begin their journey together in faith and love, we thank you for being part of this blessed occasion.
+      </p>
+
+      <!-- Scratch Heading (Changes to "Our forever begins" once ~45% scratched) -->
+      <h3 id="scratchTitle" data-i18n="scratchHeading" class="urdu-copy font-script text-4xl sm:text-[44px] text-burgundyHeading mb-4 transition-all duration-500">
+        Scratch to Reveal
+      </h3>
+
+      <!-- Interactive HTML5 Canvas Heart Scratch Card -->
+      <div class="relative w-[274px] h-[254px] mx-auto flex items-center justify-center">
+        <!-- Rose-Gold & Burgundy Confetti Layer -->
+        <div id="confettiBurstLayer" class="pointer-events-none absolute inset-0 overflow-visible z-20"></div>
+
+        <!-- Crisp White Heart-Outlined Card Underneath -->
+        <div class="relative w-[254px] h-[234px] flex flex-col items-center justify-center text-center px-6">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-sm" viewBox="0 0 260 240" fill="none">
+            <path d="M130 222 C130 222 22 152 22 78 C22 42 50 18 82 18 C105 18 121 31 130 46 C139 31 155 18 178 18 C210 18 238 42 238 78 C238 152 130 222 130 222 Z" fill="#FFFFFF" stroke="#7B2435" stroke-width="1.6" />
+          </svg>
+
+          <div class="relative z-10 space-y-1 -mt-2">
+            <p data-i18n="youreInvitedExcl" class="font-serifLuxury italic text-sm text-burgundy/80">
+              You're Invited!
+            </p>
+            <p class="font-serifLuxury font-bold text-xl sm:text-2xl text-burgundyDeep">
+              December 18, 2026
+            </p>
+            <p class="font-serifLuxury italic text-base text-burgundy">
+              Friday
+            </p>
+            <p class="font-sansClean text-[11px] uppercase tracking-[0.14em] text-burgundy/80 pt-0.5">
+              7:00 PM Onwards
+            </p>
+          </div>
+        </div>
+
+        <!-- Metallic Rose-Pink Glittery Heart Canvas (#B96B7B to #E2A5B0) -->
+        <canvas id="scratchCanvas" width="274" height="254" class="absolute inset-0 w-full h-full z-10 transition-opacity duration-700"></canvas>
+      </div>
+
+      <p id="scratchSubHint" class="font-sansClean text-[11px] text-burgundy/65 mt-2">
+        Rub the glittery heart to reveal the celebration date
+      </p>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 4: COUPLE PHOTO SHOWCASE & LIVE COUNTDOWN TIMER
+         =================================================================== -->
+    <section class="reveal-block relative z-10 px-6 py-8 text-center">
+      <!-- Thin Pink Divider & Tiny Heart -->
+      <div class="flex items-center justify-center gap-3 mb-7">
+        <span class="h-[1px] w-16 bg-vinePink"></span>
+        <i class="fa-solid fa-heart text-[10px] text-burgundy"></i>
+        <span class="h-[1px] w-16 bg-vinePink"></span>
+      </div>
+
+      <!-- Rounded Rectangular Couple Photo Card with Floral Border Frame -->
+      <div class="relative max-w-[314px] mx-auto mb-9 p-2 rounded-[20px] bg-white border border-vinePink shadow-md">
+        <!-- Corner Floral Accents -->
+        <div class="aspect-[4/3] w-full rounded-[14px] overflow-hidden relative bg-[#EFE4E6]">
+          <img id="customCoupleImg" src="" alt="Mohd Shahid & Kaynat" class="hidden w-full h-full object-cover" />
+
+          <!-- Default Aesthetic Romantic Floral / Walima Illustration -->
+          <svg id="defaultWalimaArtwork" class="w-full h-full object-cover" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="softBlushSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E5ECEA" />
+                <stop offset="60%" stop-color="#F2E6E8" />
+                <stop offset="100%" stop-color="#D4DDD0" />
+              </linearGradient>
+            </defs>
+            <rect width="400" height="300" fill="url(#softBlushSky)" />
+            <path d="M0 218 Q130 188 250 212 T400 200 L400 300 L0 300 Z" fill="#C0CBB9" />
+            <path d="M0 248 Q170 222 400 250 L400 300 L0 300 Z" fill="#AAB8A2" />
+
+            <!-- Romantic Rose & Eucalyptus Bouquet -->
+            <g transform="translate(200, 152)">
+              <ellipse cx="-54" cy="-12" rx="26" ry="10" transform="rotate(-28 -54 -12)" fill="#788E73" />
+              <ellipse cx="54" cy="-10" rx="26" ry="10" transform="rotate(26 54 -10)" fill="#788E73" />
+              <ellipse cx="-38" cy="24" rx="22" ry="9" transform="rotate(-15 -38 24)" fill="#657A60" />
+              <ellipse cx="42" cy="22" rx="22" ry="9" transform="rotate(18 42 22)" fill="#657A60" />
+              <ellipse cx="0" cy="-42" rx="12" ry="24" fill="#849A7F" />
+
+              <!-- Flowing Ivory Silk Ribbons -->
+              <path d="M-8 32 Q-26 78 -36 125" stroke="#FFF9F6" stroke-width="7" stroke-linecap="round" fill="none" />
+              <path d="M8 32 Q22 82 30 128" stroke="#F4E7E2" stroke-width="7" stroke-linecap="round" fill="none" />
+
+              <!-- Dusty Rose & Cream Roses -->
+              <circle cx="-26" cy="-6" r="22" fill="#CFA0A7" />
+              <circle cx="-26" cy="-6" r="14" fill="#B57B85" />
+              <circle cx="24" cy="-8" r="21" fill="#FFF8F6" />
+              <circle cx="24" cy="-8" r="13" fill="#EBD7D3" />
+              <circle cx="0" cy="-22" r="24" fill="#FFFFFF" />
+              <circle cx="0" cy="-22" r="14" fill="#F2DCDA" />
+              <circle cx="-4" cy="14" r="20" fill="#B96B7B" />
+              <circle cx="-4" cy="14" r="11" fill="#7B2435" />
+              <circle cx="22" cy="14" r="16" fill="#F6E6E4" />
+            </g>
+
+            <!-- Interlocking Gold Rings Emblem -->
+            <g transform="translate(200, 255)">
+              <circle cx="-8" cy="0" r="10" fill="none" stroke="#D4AF37" stroke-width="2.2" />
+              <circle cx="8" cy="0" r="10" fill="none" stroke="#D4AF37" stroke-width="2.2" />
+            </g>
+          </svg>
+
+          <!-- Interactive Upload / Change Couple Photo Button -->
+          <label for="coupleImgInput" class="absolute bottom-2.5 right-2.5 bg-white/90 backdrop-blur-sm hover:bg-white text-burgundy border border-burgundy/25 px-3 py-1.5 rounded-full text-[10px] font-sansClean font-medium shadow cursor-pointer flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-camera text-[10px]"></i>
+            <span>Upload / Change Couple Photo</span>
+            <input type="file" id="coupleImgInput" accept="image/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Live Countdown Section -->
+      <h3 data-i18n="countingDownHeading" class="urdu-copy font-script text-4xl sm:text-[44px] text-burgundyHeading mb-5">
+        Counting Down to Forever
+      </h3>
+
+      <div class="grid grid-cols-4 gap-2.5 max-w-xs mx-auto">
+        <div class="bg-white rounded-xl py-3.5 px-1 shadow-[0_6px_18px_rgba(123,36,53,0.08)] border border-vinePink/60">
+          <span id="timerDays" class="block font-serifLuxury text-2xl sm:text-3xl font-bold text-burgundy">00</span>
+          <span data-i18n="daysText" class="font-sansClean text-[9px] uppercase tracking-[0.16em] text-burgundy/70 mt-1 block">DAYS</span>
+        </div>
+        <div class="bg-white rounded-xl py-3.5 px-1 shadow-[0_6px_18px_rgba(123,36,53,0.08)] border border-vinePink/60">
+          <span id="timerHours" class="block font-serifLuxury text-2xl sm:text-3xl font-bold text-burgundy">00</span>
+          <span data-i18n="hoursText" class="font-sansClean text-[9px] uppercase tracking-[0.16em] text-burgundy/70 mt-1 block">HOURS</span>
+        </div>
+        <div class="bg-white rounded-xl py-3.5 px-1 shadow-[0_6px_18px_rgba(123,36,53,0.08)] border border-vinePink/60">
+          <span id="timerMinutes" class="block font-serifLuxury text-2xl sm:text-3xl font-bold text-burgundy">00</span>
+          <span data-i18n="minsText" class="font-sansClean text-[9px] uppercase tracking-[0.16em] text-burgundy/70 mt-1 block">MINUTES</span>
+        </div>
+        <div class="bg-white rounded-xl py-3.5 px-1 shadow-[0_6px_18px_rgba(123,36,53,0.08)] border border-vinePink/60">
+          <span id="timerSeconds" class="block font-serifLuxury text-2xl sm:text-3xl font-bold text-burgundy">00</span>
+          <span data-i18n="secsText" class="font-sansClean text-[9px] uppercase tracking-[0.16em] text-burgundy/70 mt-1 block">SECONDS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 5: VERTICAL PROGRAM TIMELINE
+         =================================================================== -->
+    <section class="reveal-block relative z-10 px-7 py-10">
+      <div class="text-center mb-8">
+        <div class="w-9 h-9 rounded-full border border-burgundy/35 text-burgundy flex items-center justify-center mx-auto mb-2 bg-white/70">
+          <i class="fa-regular fa-clock text-sm"></i>
+        </div>
+        <h3 data-i18n="timelineHeading" class="urdu-copy font-script text-4xl sm:text-[44px] text-burgundyHeading">
+          Program Timeline
+        </h3>
+      </div>
+
+      <!-- Left-Aligned Vertical Burgundy Timeline Track (2px) with Dot Markers -->
+      <div class="relative max-w-xs mx-auto pl-7 border-l-2 border-burgundy space-y-7">
+        <!-- Milestone 1 -->
+        <div class="relative">
+          <span class="absolute -left-[35px] top-1.5 w-3.5 h-3.5 rounded-full bg-burgundy border-2 border-parchment shadow"></span>
+          <h4 data-i18n="m1Title" class="urdu-copy font-serifLuxury font-bold text-xl text-burgundyHeading">
+            Guest Arrival &amp; Welcome
+          </h4>
+          <p class="font-sansClean text-xs font-medium text-burgundy/80 mt-0.5">
+            December 18, 2026 &bull; 7:00 PM
+          </p>
+          <p data-i18n="m1Desc" class="urdu-copy font-serifLuxury text-base text-burgundyDeep/85 mt-1 leading-snug">
+            We warmly welcome you with traditional hospitality.
+          </p>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="relative">
+          <span class="absolute -left-[35px] top-1.5 w-3.5 h-3.5 rounded-full bg-burgundy border-2 border-parchment shadow"></span>
+          <h4 data-i18n="m2Title" class="urdu-copy font-serifLuxury font-bold text-xl text-burgundyHeading">
+            Dawat-e-Walima Reception
+          </h4>
+          <p class="font-sansClean text-xs font-medium text-burgundy/80 mt-0.5">
+            December 18, 2026 &bull; 8:00 PM
+          </p>
+          <p data-i18n="m2Desc" class="urdu-copy font-serifLuxury text-base text-burgundyDeep/85 mt-1 leading-snug">
+            Your gracious presence and duas are requested as we celebrate the newlyweds.
+          </p>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="relative">
+          <span class="absolute -left-[35px] top-1.5 w-3.5 h-3.5 rounded-full bg-burgundy border-2 border-parchment shadow"></span>
+          <h4 data-i18n="m3Title" class="urdu-copy font-serifLuxury font-bold text-xl text-burgundyHeading">
+            Grand Walima Dinner
+          </h4>
+          <p class="font-sansClean text-xs font-medium text-burgundy/80 mt-0.5">
+            December 18, 2026 &bull; 8:30 PM
+          </p>
+          <p data-i18n="m3Desc" class="urdu-copy font-serifLuxury text-base text-burgundyDeep/85 mt-1 leading-snug">
+            Join us for a royal feast in honor of Mohd Shahid &amp; Kaynat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 6: VENUE CARD WITH MUGHAL ARCHITECTURAL LINE-ART & MAPS CTA
+         =================================================================== -->
+    <section class="reveal-block relative z-10 px-6 py-10 text-center">
+      <!-- Thin Pink Divider & Tiny Heart -->
+      <div class="flex items-center justify-center gap-3 mb-7">
+        <span class="h-[1px] w-16 bg-vinePink"></span>
+        <i class="fa-solid fa-heart text-[10px] text-burgundy"></i>
+        <span class="h-[1px] w-16 bg-vinePink"></span>
+      </div>
+
+      <i class="fa-solid fa-location-dot text-burgundy text-lg mb-1"></i>
+      <h3 data-i18n="venueHeading" class="urdu-copy font-script text-4xl sm:text-[44px] text-burgundyHeading mb-2">
+        Venue
+      </h3>
+
+      <h4 class="font-serifLuxury font-bold text-2xl text-burgundyHeading">
+        Green Valley Farm House No. 3
+      </h4>
+      <p class="font-sansClean text-xs text-burgundyDeep/80 mt-1 mb-4">
+        Ghaziabad, Uttar Pradesh
+      </p>
+
+      <!-- Custom Minimalist Burgundy SVG Architectural Line-Art of Grand Mughal Palace Facade -->
+      <div class="w-full max-w-sm mx-auto my-4 text-burgundy/45">
+        <svg class="w-full h-32" viewBox="0 0 380 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Baseline Terrace -->
+          <line x1="8" y1="112" x2="372" y2="112" stroke="currentColor" stroke-width="1.3" />
+          <line x1="22" y1="116" x2="358" y2="116" stroke="currentColor" stroke-width="0.8" />
+
+          <!-- Outer Left & Right Minarets with Finials -->
+          <rect x="26" y="42" width="11" height="70" stroke="currentColor" stroke-width="1.1" />
+          <line x1="26" y1="65" x2="37" y2="65" stroke="currentColor" stroke-width="0.9" />
+          <line x1="26" y1="88" x2="37" y2="88" stroke="currentColor" stroke-width="0.9" />
+          <path d="M24 42 Q31.5 26 39 42 Z" stroke="currentColor" stroke-width="1.1" />
+          <line x1="31.5" y1="20" x2="31.5" y2="29" stroke="currentColor" stroke-width="1.1" />
+
+          <rect x="343" y="42" width="11" height="70" stroke="currentColor" stroke-width="1.1" />
+          <line x1="343" y1="65" x2="354" y2="65" stroke="currentColor" stroke-width="0.9" />
+          <line x1="343" y1="88" x2="354" y2="88" stroke="currentColor" stroke-width="0.9" />
+          <path d="M341 42 Q348.5 26 356 42 Z" stroke="currentColor" stroke-width="1.1" />
+          <line x1="348.5" y1="20" x2="348.5" y2="29" stroke="currentColor" stroke-width="1.1" />
+
+          <!-- Left & Right Palace Wings with Chhatri Domes -->
+          <rect x="54" y="64" width="76" height="48" stroke="currentColor" stroke-width="1.1" />
+          <path d="M74 64 Q92 43 110 64" stroke="currentColor" stroke-width="1.1" />
+          <line x1="92" y1="38" x2="92" y2="46" stroke="currentColor" stroke-width="1" />
+          <path d="M68 112 L68 85 Q80 74 92 85 L92 112" stroke="currentColor" stroke-width="1" />
+          <path d="M92 112 L92 85 Q104 74 116 85 L116 112" stroke="currentColor" stroke-width="1" />
+
+          <rect x="250" y="64" width="76" height="48" stroke="currentColor" stroke-width="1.1" />
+          <path d="M270 64 Q288 43 306 64" stroke="currentColor" stroke-width="1.1" />
+          <line x1="288" y1="38" x2="288" y2="46" stroke="currentColor" stroke-width="1" />
+          <path d="M264 112 L264 85 Q276 74 288 85 L288 112" stroke="currentColor" stroke-width="1" />
+          <path d="M288 112 L288 85 Q300 74 312 85 L312 112" stroke="currentColor" stroke-width="1" />
+
+          <!-- Grand Central Mughal Iwan & Onion Dome -->
+          <rect x="130" y="52" width="120" height="60" stroke="currentColor" stroke-width="1.2" />
+          <path d="M154 52 C149 30, 172 18, 190 8 C208 18, 231 30, 226 52" stroke="currentColor" stroke-width="1.3" />
+          <line x1="190" y1="1" x2="190" y2="8" stroke="currentColor" stroke-width="1.2" />
+          <!-- Pointed Grand Archway -->
+          <path d="M164 112 L164 76 Q190 58 216 76 L216 112" stroke="currentColor" stroke-width="1.2" />
+          <path d="M173 112 L173 82 Q190 68 207 82 L207 112" stroke="currentColor" stroke-width="0.95" />
+        </svg>
+      </div>
+
+      <!-- Full-Width Solid Burgundy CTA Button -->
+      <a href="https://www.google.com/maps/search/?api=1&query=Green+Valley+Farm+House+No.+3+Ghaziabad+Uttar+Pradesh" target="_blank" rel="noopener noreferrer" class="w-full max-w-sm mx-auto flex items-center justify-center gap-2 bg-burgundy hover:bg-burgundyDeep text-white font-sansClean text-xs font-medium tracking-wide py-3.5 px-6 rounded-xl shadow-md transition mt-2">
+        <i class="fa-solid fa-diamond-turn-right text-sm"></i>
+        <span data-i18n="viewMapsBtn">View on Google Maps</span>
+      </a>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 7: HEARTFELT BLESSING & DUA NOTE FOR THE NEWLYWEDS
+         (NO Dress Code section and NO Send a Message / RSVP form)
+         =================================================================== -->
+    <section class="reveal-block relative z-10 px-6 py-10 text-center">
+      <!-- Thin Pink Divider & Tiny Heart -->
+      <div class="flex items-center justify-center gap-3 mb-7">
+        <span class="h-[1px] w-16 bg-vinePink"></span>
+        <i class="fa-solid fa-heart text-[10px] text-burgundy"></i>
+        <span class="h-[1px] w-16 bg-vinePink"></span>
+      </div>
+
+      <!-- Minimalist Floral / Heart Ornament Icon -->
+      <div class="flex items-center justify-center gap-2 text-burgundy mb-1">
+        <i class="fa-solid fa-spa text-xs text-goldDark"></i>
+        <i class="fa-solid fa-heart text-sm text-burgundy"></i>
+        <i class="fa-solid fa-spa text-xs text-goldDark"></i>
+      </div>
+
+      <h3 data-i18n="blessingCardHeading" class="urdu-copy font-script text-4xl sm:text-[44px] text-burgundyHeading mb-5">
+        A Blessing for the Newlyweds
+      </h3>
+
+      <!-- Delicate Gold-and-Burgundy Double-Bordered Parchment Frame -->
+      <div class="max-w-sm mx-auto p-1.5 rounded-2xl border border-goldBase/65 bg-parchmentCard shadow-[0_8px_26px_rgba(123,36,53,0.08)]">
+        <div class="rounded-xl border border-burgundy/35 px-5 py-7 relative">
+          <!-- Subtle Corner Gold Flourishes -->
+          <span class="absolute top-2 left-2.5 text-goldDark/70 text-xs">&#10047;</span>
+          <span class="absolute top-2 right-2.5 text-goldDark/70 text-xs">&#10047;</span>
+          <span class="absolute bottom-2 left-2.5 text-goldDark/70 text-xs">&#10047;</span>
+          <span class="absolute bottom-2 right-2.5 text-goldDark/70 text-xs">&#10047;</span>
+
+          <p data-i18n="coupleDuaMessage" class="urdu-copy font-serifLuxury italic text-lg sm:text-[19px] text-burgundyDeep leading-relaxed">
+            "May Allah (SWT) bless Mohd Shahid &amp; Kaynat with a lifetime of love, peace, and barakah. May your home always be filled with laughter, patience, kindness, and unwavering faith, and may every tomorrow bring you closer together in this world and the hereafter. Ameen."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CLOSING FOOTER
+         =================================================================== -->
+    <footer class="relative z-10 px-6 pt-6 pb-20 text-center">
+      <!-- Wavy Floral Flourish -->
+      <svg class="w-56 h-8 mx-auto text-burgundy/35 mb-4" viewBox="0 0 240 32" fill="none">
+        <path d="M10 16 Q45 4 80 16 T150 16 T230 16" stroke="currentColor" stroke-width="1.2" />
+        <circle cx="120" cy="16" r="2.5" fill="currentColor" />
+      </svg>
+
+      <h3 data-i18n="closingCelebration" class="urdu-copy font-script text-4xl sm:text-[42px] text-burgundyHeading leading-tight">
+        We can't wait to celebrate with you!
+      </h3>
+
+      <p data-i18n="warmRegards" class="urdu-copy font-serifLuxury italic text-base text-burgundyDeep/80 mt-4">
+        With Warm Regards, Mr. Mohd Nasir Khan &amp; Mrs. Ishrat
+      </p>
+
+      <p class="font-serifLuxury font-semibold text-lg text-burgundy mt-1.5 flex items-center justify-center gap-2">
+        <span>Mohd Shahid &amp; Kaynat</span>
+        <i class="fa-solid fa-heart text-xs text-burgundy"></i>
+      </p>
+
+      <!-- Subtle WhatsApp Share & Save Date Quick Action Pills -->
+      <div class="flex items-center justify-center gap-2.5 font-sansClean text-xs mt-6">
+        <button id="whatsappInviteBtn" class="px-4 py-2 rounded-full bg-burgundy text-white hover:bg-burgundyDeep transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+          <span>Share on WhatsApp</span>
+        </button>
+        <a id="googleCalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white border border-burgundy/25 text-burgundy hover:bg-parchmentCard transition flex items-center gap-1.5 shadow-sm">
+          <i class="fa-regular fa-calendar-plus"></i>
+          <span>Save Date</span>
+        </a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Hidden Audio Player for Custom MP3 Uploads -->
+  <audio id="customMp3Audio" loop></audio>
+
+  <script>
+    /*************************************************************************
+     * 1. FLOATING MICRO-PETALS & SPARKLES GENERATOR
+     *************************************************************************/
+    (function spawnAmbientPetals() {
+      const container = document.getElementById('petalsContainer');
+      const petalColors = ['#E2C5CA', '#CFA0A7', '#D4AF37', '#F2DCE0'];
+      for (let i = 0; i < 16; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'floating-petal';
+        const size = (Math.random() * 5 + 4).toFixed(1);
+        const left = (Math.random() * 96 + 2).toFixed(1);
+        const duration = (Math.random() * 10 + 12).toFixed(1);
+        const delay = (Math.random() * 10).toFixed(1);
+        const color = petalColors[i % petalColors.length];
+
+        petal.style.cssText = `
+          left: ${left}%;
+          width: ${size}px;
+          height: ${size}px;
+          background: ${color};
+          border-radius: ${i % 2 === 0 ? '60% 40% 60% 40%' : '50%'};
+          animation-duration: ${duration}s;
+          animation-delay: -${delay}s;
+        `;
+        container.appendChild(petal);
+      }
+    })();
+
+    /*************************************************************************
+     * 2. TOAST NOTIFICATION HELPER
+     *************************************************************************/
+    function triggerToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastText');
+      text.textContent = message;
+      banner.classList.remove('opacity-0', '-translate-y-3');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', '-translate-y-3');
+      }, 2800);
+    }
+
+    /*************************************************************************
+     * 3. BILINGUAL ENGLISH <-> URDU LANGUAGE TOGGLE
+     *************************************************************************/
+    const i18nData = {
+      en: {
+        pillText: 'اردو',
+        tapToOpen: 'Tap to<br/>open',
+        youAreInvited: 'YOU ARE INVITED',
+        heroIntro: 'We are honored to welcome you to the Dawat-e-Walima of',
+        sonOf: 'Son of Mr. Mohd Nasir Khan & Mrs. Ishrat',
+        scrollLabel: 'SCROLL',
+        blessingIntro: 'We are honored to welcome you to the Dawat-e-Walima of Mohd Shahid & Kaynat. As they begin their journey together in faith and love, we thank you for being part of this blessed occasion.',
+        scratchHeading: 'Scratch to Reveal',
+        foreverBegins: 'Our forever begins',
+        youreInvitedExcl: "You're Invited!",
+        countingDownHeading: 'Counting Down to Forever',
+        daysText: 'DAYS',
+        hoursText: 'HOURS',
+        minsText: 'MINUTES',
+        secsText: 'SECONDS',
+        timelineHeading: 'Program Timeline',
+        m1Title: 'Guest Arrival & Welcome',
+        m1Desc: 'We warmly welcome you with traditional hospitality.',
+        m2Title: 'Dawat-e-Walima Reception',
+        m2Desc: 'Your gracious presence and duas are requested as we celebrate the newlyweds.',
+        m3Title: 'Grand Walima Dinner',
+        m3Desc: 'Join us for a royal feast in honor of Mohd Shahid & Kaynat.',
+        venueHeading: 'Venue',
+        viewMapsBtn: 'View on Google Maps',
+        blessingCardHeading: 'A Blessing for the Newlyweds',
+        coupleDuaMessage: '"May Allah (SWT) bless Mohd Shahid & Kaynat with a lifetime of love, peace, and barakah. May your home always be filled with laughter, patience, kindness, and unwavering faith, and may every tomorrow bring you closer together in this world and the hereafter. Ameen."',
+        closingCelebration: "We can't wait to celebrate with you!",
+        warmRegards: 'With Warm Regards, Mr. Mohd Nasir Khan & Mrs. Ishrat'
+      },
+      ur: {
+        pillText: 'English',
+        tapToOpen: 'کھولنے کے لیے<br/>ٹیپ کریں',
+        youAreInvited: 'آپ کو دعوت دی جاتی ہے',
+        heroIntro: 'ہمیں آپ کو دعوتِ ولیمہ میں خوش آمدید کہتے ہوئے بے حد مسرت ہو رہی ہے',
+        sonOf: 'فرزند جناب محمد ناصر خان و محترمہ عشرت',
+        scrollLabel: 'نیچے دیکھیں',
+        blessingIntro: 'محمد شاہد اور کائنات کی دعوتِ ولیمہ میں آپ کی شرکت ہمارے لیے باعثِ عزت و مسرت ہے۔ اس بابرکت موقع پر آپ کی دعاؤں اور موجودگی کے لیے ہم تہہ دل سے شکر گزار ہیں۔',
+        scratchHeading: 'تاریخ دیکھنے کے لیے کھرچیں',
+        foreverBegins: 'ہمارا ہمیشہ کا سفر شروع ہوتا ہے',
+        youreInvitedExcl: 'آپ مدعو ہیں!',
+        countingDownHeading: 'خوشیوں کے لمحات کا انتظار',
+        daysText: 'دن',
+        hoursText: 'گھنٹے',
+        minsText: 'منٹ',
+        secsText: 'سیکنڈ',
+        timelineHeading: 'پروگرام کی تفصیل',
+        m1Title: 'مہمانوں کی آمد و استقبال',
+        m1Desc: 'روایتی مہمان نوازی کے ساتھ آپ کا پرتپاک استقبال۔',
+        m2Title: 'تقریبِ دعوتِ ولیمہ',
+        m2Desc: 'نوبیاہتا جوڑے کو دعاؤں سے نوازنے کے لیے آپ کی شرکت مطلوب ہے۔',
+        m3Title: 'طعامِ ولیمہ',
+        m3Desc: 'محمد شاہد اور کائنات کے اعزاز میں شاہی ضیافت میں ہمارے ساتھ شریک ہوں۔',
+        venueHeading: 'مقامِ تقریب',
+        viewMapsBtn: 'گوگل میپس پر مقام دیکھیں',
+        blessingCardHeading: 'نوبیاہتا جوڑے کے لیے دعا',
+        coupleDuaMessage: '"اللہ تعالیٰ محمد شاہد اور کائنات کو عمر بھر کی محبت، سکون اور برکت عطا فرمائے۔ آپ کا گھر ہمیشہ خوشیوں، صبر، رحمدلی اور مضبوط ایمان سے آباد رہے، اور ہر آنے والا کل آپ دونوں کو دنیا اور آخرت میں ایک دوسرے کے مزید قریب لائے۔ آمین۔"',
+        closingCelebration: 'ہم آپ کے ساتھ خوشیاں منانے کے منتظر ہیں!',
+        warmRegards: 'نیک تمناؤں کے ساتھ، جناب محمد ناصر خان و محترمہ عشرت'
+      }
+    };
+
+    let activeLang = 'en';
+    let heartRevealed = false;
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      activeLang = activeLang === 'en' ? 'ur' : 'en';
+      const dict = i18nData[activeLang];
+      document.body.classList.toggle('urdu-mode', activeLang === 'ur');
+      document.getElementById('langToggleText').textContent = dict.pillText;
+
+      document.querySelectorAll('[data-i18n]').forEach((node) => {
+        const key = node.getAttribute('data-i18n');
+        if (key === 'scratchHeading' && heartRevealed) {
+          node.innerHTML = dict.foreverBegins;
+        } else if (dict[key]) {
+          node.innerHTML = dict[key];
+        }
+      });
+
+      triggerToast(activeLang === 'ur' ? 'زبان اردو میں تبدیل کر دی گئی' : 'Language switched to English');
+    });
+
+    /*************************************************************************
+     * 4. WEB AUDIO ROMANTIC INSTRUMENTAL + CUSTOM MP3 PLAYER
+     *************************************************************************/
+    let audioPlaying = false;
+    let audioMode = 'synth';
+    let webAudioCtx = null;
+    let mainGainNode = null;
+    let melodyInterval = null;
+    let notePointer = 0;
+    const customMp3Audio = document.getElementById('customMp3Audio');
+
+    // Warm acoustic-ballad inspired arpeggio sequence
+    const romanticMelody = [
+      329.63, 415.30, 493.88, 659.25, 622.25, 493.88, 415.30, 493.88,
+      277.18, 329.63, 415.30, 554.37, 493.88, 415.30, 329.63, 415.30,
+      220.00, 329.63, 415.30, 493.88, 554.37, 493.88, 415.30, 329.63,
+      246.94, 369.99, 440.00, 493.88, 554.37, 493.88, 440.00, 369.99
+    ];
+
+    function setupWebAudio() {
+      if (!webAudioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        webAudioCtx = new AudioContextClass();
+        mainGainNode = webAudioCtx.createGain();
+        mainGainNode.gain.value = 0.22;
+        mainGainNode.connect(webAudioCtx.destination);
+      }
+      if (webAudioCtx.state === 'suspended') {
+        webAudioCtx.resume();
+      }
+    }
+
+    function triggerChimeNote(freq) {
+      if (!webAudioCtx || !audioPlaying || audioMode !== 'synth') return;
+      const now = webAudioCtx.currentTime;
+      const oscPrimary = webAudioCtx.createOscillator();
+      const oscHarmonic = webAudioCtx.createOscillator();
+      const envGain = webAudioCtx.createGain();
+      const harmonicGain = webAudioCtx.createGain();
+
+      oscPrimary.type = 'sine';
+      oscPrimary.frequency.setValueAtTime(freq, now);
+
+      oscHarmonic.type = 'triangle';
+      oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+      harmonicGain.gain.value = 0.14;
+
+      envGain.gain.setValueAtTime(0.0001, now);
+      envGain.gain.exponentialRampToValueAtTime(0.32, now + 0.08);
+      envGain.gain.exponentialRampToValueAtTime(0.0008, now + 1.85);
+
+      oscPrimary.connect(envGain);
+      oscHarmonic.connect(harmonicGain);
+      harmonicGain.connect(envGain);
+      envGain.connect(mainGainNode);
+
+      oscPrimary.start(now);
+      oscHarmonic.start(now);
+      oscPrimary.stop(now + 1.9);
+      oscHarmonic.stop(now + 1.9);
+    }
+
+    function beginSynthMelody() {
+      setupWebAudio();
+      haltSynthMelody();
+      triggerChimeNote(romanticMelody[notePointer % romanticMelody.length]);
+      notePointer++;
+      melodyInterval = setInterval(() => {
+        triggerChimeNote(romanticMelody[notePointer % romanticMelody.length]);
+        notePointer++;
+      }, 540);
+    }
+
+    function haltSynthMelody() {
+      if (melodyInterval) {
+        clearInterval(melodyInterval);
+        melodyInterval = null;
+      }
+    }
+
+    function syncSpeakerIcon() {
+      document.getElementById('speakerBtnIcon').className = audioPlaying
+        ? 'fa-solid fa-volume-high text-sm'
+        : 'fa-solid fa-volume-xmark text-sm';
+    }
+
+    async function playBackgroundMusic() {
+      audioPlaying = true;
+      if (audioMode === 'custom' && customMp3Audio.src) {
+        haltSynthMelody();
+        try {
+          await customMp3Audio.play();
+        } catch (err) {
+          audioMode = 'synth';
+          beginSynthMelody();
+        }
+      } else {
+        audioMode = 'synth';
+        customMp3Audio.pause();
+        beginSynthMelody();
+      }
+      syncSpeakerIcon();
+    }
+
+    function pauseBackgroundMusic() {
+      audioPlaying = false;
+      haltSynthMelody();
+      customMp3Audio.pause();
+      syncSpeakerIcon();
+    }
+
+    document.getElementById('speakerBtn').addEventListener('click', () => {
+      if (audioPlaying) pauseBackgroundMusic();
+      else playBackgroundMusic();
+    });
+
+    const musicDrawer = document.getElementById('musicDrawer');
+    document.getElementById('musicDrawerToggle').addEventListener('click', () => {
+      musicDrawer.classList.toggle('hidden');
+    });
+    document.getElementById('closeMusicDrawer').addEventListener('click', () => {
+      musicDrawer.classList.add('hidden');
+    });
+
+    document.getElementById('mp3FileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      customMp3Audio.src = URL.createObjectURL(file);
+      audioMode = 'custom';
+      const trackTitle = file.name.replace(/\.[^/.]+$/, '');
+      document.getElementById('activeTrackLabel').textContent = `Playing: ${trackTitle}`;
+      playBackgroundMusic();
+      triggerToast(`Playing "${trackTitle}"`);
+    });
+
+    /*************************************************************************
+     * 5. SCREEN 1: 3D ENVELOPE OPENING & GOLDEN LIGHT FLARE DISSOLVE
+     *************************************************************************/
+    const envelopeScreen = document.getElementById('envelopeScreen');
+    const goldenLightFlare = document.getElementById('goldenLightFlare');
+
+    document.getElementById('waxSealTrigger').addEventListener('click', () => {
+      goldenLightFlare.classList.add('flare-burst-active');
+      envelopeScreen.classList.add('envelope-opening');
+      playBackgroundMusic();
+
+      setTimeout(() => {
+        envelopeScreen.style.display = 'none';
+      }, 1300);
+    });
+
+    /*************************************************************************
+     * 6. SCREEN 3: INTERACTIVE METALLIC ROSE-PINK GLITTERY HEART SCRATCH CARD
+     *************************************************************************/
+    const scratchCanvas = document.getElementById('scratchCanvas');
+    const ctx = scratchCanvas.getContext('2d');
+    let scratching = false;
+
+    function paintMetallicGlitterHeart() {
+      const w = scratchCanvas.width;
+      const h = scratchCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(137, 234);
+      ctx.bezierCurveTo(137, 234, 23, 160, 23, 82);
+      ctx.bezierCurveTo(23, 44, 53, 18, 86, 18);
+      ctx.bezierCurveTo(110, 18, 127, 32, 137, 48);
+      ctx.bezierCurveTo(147, 32, 164, 18, 188, 18);
+      ctx.bezierCurveTo(221, 18, 251, 44, 251, 82);
+      ctx.bezierCurveTo(251, 160, 137, 234, 137, 234);
+      ctx.closePath();
+      ctx.clip();
+
+      // Metallic Rose-Pink Gradient (#B96B7B to #E2A5B0)
+      const roseGrad = ctx.createLinearGradient(25, 20, 250, 235);
+      roseGrad.addColorStop(0, '#E2A5B0');
+      roseGrad.addColorStop(0.5, '#C87C8B');
+      roseGrad.addColorStop(1, '#B96B7B');
+      ctx.fillStyle = roseGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Shimmering Sparkle & Metallic Glitter Specks
+      for (let i = 0; i < 1800; i++) {
+        const sx = Math.random() * w;
+        const sy = Math.random() * h;
+        const radius = Math.random() * 1.65 + 0.35;
+        const alpha = Math.random() * 0.72 + 0.18;
+        ctx.fillStyle = i % 3 === 0
+          ? `rgba(255, 244, 246, ${alpha})`
+          : i % 3 === 1
+          ? `rgba(243, 220, 139, ${alpha * 0.9})`
+          : `rgba(123, 36, 53, ${alpha * 0.75})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    paintMetallicGlitterHeart();
+
+    function launchConfettiShower() {
+      const layer = document.getElementById('confettiBurstLayer');
+      const palette = ['#7B2435', '#D4AF37', '#B96B7B', '#E2A5B0', '#F3DC8B'];
+      for (let i = 0; i < 36; i++) {
+        const piece = document.createElement('span');
+        const size = Math.random() * 7 + 4;
+        const angle = (Math.PI * 2 * i) / 36;
+        const distance = 75 + Math.random() * 110;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance - 24;
+
+        piece.style.cssText = `
+          position: absolute;
+          left: 50%;
+          top: 48%;
+          width: ${size}px;
+          height: ${size}px;
+          background: ${palette[i % palette.length]};
+          border-radius: ${i % 2 === 0 ? '50%' : '2px'};
+          transform: translate(-50%, -50%);
+          transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.05s ease;
+          opacity: 1;
+        `;
+        layer.appendChild(piece);
+
+        requestAnimationFrame(() => {
+          piece.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${Math.random() * 360}deg)`;
+          piece.style.opacity = '0';
+        });
+
+        setTimeout(() => piece.remove(), 1100);
+      }
+    }
+
+    function evaluateScratchedPercentage() {
+      if (heartRevealed) return;
+      const imgData = ctx.getImageData(48, 36, 180, 178).data;
+      let cleared = 0;
+      const sampled = imgData.length / 16;
+      for (let i = 3; i < imgData.length; i += 16) {
+        if (imgData[i] === 0) cleared++;
+      }
+      if (cleared / sampled >= 0.45) {
+        heartRevealed = true;
+        scratchCanvas.style.opacity = '0';
+        scratchCanvas.style.pointerEvents = 'none';
+        document.getElementById('scratchTitle').innerHTML = i18nData[activeLang].foreverBegins;
+        document.getElementById('scratchSubHint').textContent = 'December 18, 2026 • Green Valley Farm House No. 3, Ghaziabad';
+        launchConfettiShower();
+      }
+    }
+
+    function eraseAtPoint(clientX, clientY) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const scaleX = scratchCanvas.width / rect.width;
+      const scaleY = scratchCanvas.height / rect.height;
+      const x = (clientX - rect.left) * scaleX;
+      const y = (clientY - rect.top) * scaleY;
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+      evaluateScratchedPercentage();
+    }
+
+    scratchCanvas.addEventListener('mousedown', (e) => {
+      scratching = true;
+      eraseAtPoint(e.clientX, e.clientY);
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (scratching) eraseAtPoint(e.clientX, e.clientY);
+    });
+    window.addEventListener('mouseup', () => {
+      scratching = false;
+    });
+
+    scratchCanvas.addEventListener('touchstart', (e) => {
+      scratching = true;
+      eraseAtPoint(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    scratchCanvas.addEventListener('touchmove', (e) => {
+      if (!scratching) return;
+      eraseAtPoint(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    scratchCanvas.addEventListener('touchend', () => {
+      scratching = false;
+    });
+
+    /*************************************************************************
+     * 7. SCREEN 4: COUPLE PHOTO UPLOAD & REAL-TIME COUNTDOWN TIMER
+     *************************************************************************/
+    document.getElementById('coupleImgInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const imgEl = document.getElementById('customCoupleImg');
+        imgEl.src = ev.target.result;
+        imgEl.classList.remove('hidden');
+        document.getElementById('defaultWalimaArtwork').classList.add('hidden');
+        triggerToast('Couple photo updated!');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const walimaTimestamp = new Date('2026-12-18T19:00:00+05:30').getTime();
+
+    function refreshCountdown() {
+      const remaining = walimaTimestamp - Date.now();
+      if (remaining <= 0) return;
+
+      const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((remaining / (1000 * 60)) % 60);
+      const secs = Math.floor((remaining / 1000) % 60);
+
+      document.getElementById('timerDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('timerHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('timerMinutes').textContent = String(mins).padStart(2, '0');
+      document.getElementById('timerSeconds').textContent = String(secs).padStart(2, '0');
+    }
+    setInterval(refreshCountdown, 1000);
+    refreshCountdown();
+
+    /*************************************************************************
+     * 8. WHATSAPP INVITE SHARE & GOOGLE CALENDAR SAVE
+     *************************************************************************/
+    const eventTitle = encodeURIComponent('Dawat-e-Walima: Mohd Shahid & Kaynat');
+    const eventDesc = encodeURIComponent(
+      'Bismillahir Rahmanir Rahim\n' +
+      'Mr. Mohd Nasir Khan & Mrs. Ishrat cordially invite you to the Dawat-e-Walima of Mohd Shahid & Kaynat.\n' +
+      'C/o Shri Sanjay Singh ji, Hon\'ble MP Rajya Sabha, NCT of Delhi.'
+    );
+    const eventLoc = encodeURIComponent('Green Valley Farm House No. 3, Ghaziabad, Uttar Pradesh');
+    document.getElementById('googleCalLink').href =
+      `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&dates=20261218T133000Z/20261218T173000Z&details=${eventDesc}&location=${eventLoc}`;
+
+    document.getElementById('whatsappInviteBtn').addEventListener('click', () => {
+      const message =
+        `*Bismillahir Rahmanir Rahim* ✨\n` +
+        `_Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh_\n\n` +
+        `*DAWAT-E-WALIMA INVITATION*\n` +
+        `*Mr. Mohd Nasir Khan & Mrs. Ishrat*\n` +
+        `cordially invite you to the Walima Ceremony of their son\n\n` +
+        `💫 *Mohd Shahid & Kaynat* 💫\n\n` +
+        `📅 *Date:* Friday, December 18, 2026\n` +
+        `🕖 *Time:* 7:00 PM Onwards\n` +
+        `📍 *Venue:* Green Valley Farm House No. 3, Ghaziabad, Uttar Pradesh\n\n` +
+        `🤝 *C/o Shri Sanjay Singh ji, Hon'ble MP Rajya Sabha, NCT of Delhi*\n\n` +
+        `🎶 Wedding Song: https://share.google/Yr3IcdrXRzjwpZwTX`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    /*************************************************************************
+     * 9. INTERSECTION OBSERVER FOR SMOOTH SCROLL REVEALS
+     *************************************************************************/
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-block').forEach((el) => revealObserver.observe(el));
+  </script>
+</body>
+</html>
